@@ -53,6 +53,11 @@ Every skill folder also has a `tests.md`: the prompts that prove the skill works
   - `SKILL.md` — the 8 rules, shared module and self-check.
   - `exit-codes.md` — deployment wrapper and pass-through exit codes for BMC packages.
   - `folders.md` — the `C:\Install` layout for BMC packages (Applications, Dependencies, Tools, Configurations, Fixes, Provisioning, plus Logs).
+- `skills/gui-standards/` — one layout, theme and way of showing results for windows a script opens. Load when building a wizard, form, settings window or dashboard.
+  - `SKILL.md` — 10 rules: frame, wizard order, tabs, review page, checks, progress, results, themes, accessibility.
+  - `results.md` — Success, Warning, Error and Info: colors, icons, where each shows, and how error codes appear on screen and in the log.
+  - `layouts.md` — which window to use, and the rules for settings windows, forms and dashboards.
+  - `template-wizard.ps1` / `template-wizard.xaml` / `template-wizard.Tests.ps1` — a working PowerShell 5.1 WPF wizard to copy, with its Pester 5 tests.
 - `skills/project-docs/` — READMEs, run steps, BMC deployment sections and change notes. Load when starting or handing over a project, packaging for BMC, or logging an open item.
   - `SKILL.md` — the 9 rules, example and self-check.
   - `open-items.md` — format and rules for a project's `docs/open-items.md`, the log of unanswered questions and known problems.
