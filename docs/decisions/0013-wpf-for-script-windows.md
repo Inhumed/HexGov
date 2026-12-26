@@ -1,7 +1,7 @@
 # 0013. Windows opened by scripts use WPF
 
 - **Date:** 2026-12-26
-- **Status:** Proposed
+- **Status:** Accepted
 - **Replaces:** none
 
 ## Context
