@@ -58,6 +58,7 @@ Every skill folder also has a `tests.md`: the prompts that prove the skill works
   - `results.md` — Success, Warning, Error and Info: colors, icons, where each shows, and how error codes appear on screen and in the log.
   - `layouts.md` — which window to use, and the rules for settings windows, forms and dashboards.
   - `template-wizard.ps1` / `template-wizard.xaml` / `template-wizard.Tests.ps1` — a working PowerShell 5.1 WPF wizard to copy, with its Pester 5 tests.
+  - `template-wizard.cs` — the same wizard in C# for .NET Framework 4.8, using the same `.xaml`. It builds with the compiler that comes with Windows.
 - `skills/project-docs/` — READMEs, run steps, BMC deployment sections and change notes. Load when starting or handing over a project, packaging for BMC, or logging an open item.
   - `SKILL.md` — the 9 rules, example and self-check.
   - `open-items.md` — format and rules for a project's `docs/open-items.md`, the log of unanswered questions and known problems.

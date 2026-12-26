@@ -8,7 +8,7 @@ description: Sets one layout, theme and way of showing results and error codes f
 Every window looks and behaves the same, so people know what happened.
 
 ## Start
-- **Wizard:** copy `template-wizard.ps1` and `template-wizard.xaml`. Replace the page panels, the "This wizard" part and its tests in `template-wizard.Tests.ps1`; keep the rest. Can't open files: say so and follow the rules below.
+- **Wizard:** copy `template-wizard.xaml` with `template-wizard.ps1`, or with `template-wizard.cs` for C#. Replace the page panels, the "This wizard" part and its tests in `template-wizard.Tests.ps1`; keep the rest. Can't open files: follow the rules below.
 - **Settings window, form or dashboard:** read `layouts.md`, and reuse the template's styles, theme and message functions.
 - **Anything that shows a result, warning or error:** read `results.md`.
 - **Existing GUI:** keep its technology (often Windows Forms), apply only the rules the request touches, and list the rest.
