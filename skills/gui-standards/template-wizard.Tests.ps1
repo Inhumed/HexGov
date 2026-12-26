@@ -3,7 +3,7 @@
 <#
 .SYNOPSIS
     Pester 5 tests for template-wizard.ps1. They cover everything except the window itself, which a person must open.
-    Keep the three files together, or change the two paths below.
+    Keep the files together, or change the paths below. Not using the C# version: delete its tests.
 #>
 
 BeforeAll {
@@ -69,6 +69,28 @@ Describe 'Theme colors' {
 
     It 'has no fixed colors in the window' {
         Get-Content -LiteralPath $script:XamlPath -Raw | Should -Not -Match '"#[0-9A-Fa-f]{3,8}"'
+    }
+}
+
+Describe 'C# version' {
+    BeforeAll { $script:CSharp = Get-Content -Path (Join-Path $PSScriptRoot 'template-wizard.cs') -Raw }
+
+    It 'has the same <Theme> colors' -ForEach @(@{ Theme = 'Light' }, @{ Theme = 'Dark' }) {
+        $pattern = "(?s)Dictionary<string, string> $Theme = .*?\};"
+        $table = [regex]::Match($script:CSharp, $pattern).Value
+        $pairs = [regex]::Matches($table, '\{ "(\w+)", "(#\w{6})" \}')
+        $pairs.Count | Should -Be $script:ThemeColors[$Theme].Count
+        foreach ($pair in $pairs) {
+            $name = $pair.Groups[1].Value
+            $pair.Groups[2].Value | Should -Be $script:ThemeColors[$Theme][$name] -Because "$name must match"
+        }
+    }
+
+    It 'has the same icons' {
+        foreach ($icon in $script:ResultIcons.Values) {
+            $script:CSharp | Should -BeLike "*""$($icon.Shape)""*"
+            $script:CSharp | Should -BeLike "*""$($icon.Mark)""*"
+        }
     }
 }
 

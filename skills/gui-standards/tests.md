@@ -25,13 +25,19 @@ Status: ⚠ Tried once by a fresh assistant, before the last fixes. Not yet run 
 - ⚠ The prompts weren't run again after these fixes.
 
 ## Template
-- ✅ 48 Pester 5.9.1 tests pass on PowerShell 7.4.6 (Linux). They include the contrast of every theme color.
+- ✅ 51 Pester 5.9.1 tests pass on PowerShell 7.4.6 (Linux). They include the contrast of every theme color, and that the C# version has the same colors and icons.
 - ✅ The real window was opened, clicked through and photographed in PowerShell 7.4.6 for Windows under Wine 9: success, error, folder already there, stopped, preview, bad entries, error on a hidden tab, long step that can't stop, failed prerequisite, unexpected error, locked log, and all themes. High contrast was simulated.
 - ✅ PSScriptAnalyzer 1.23.0 with the `powershell-standards` settings: one finding in the script, that `FolderBrowserDialog` isn't loaded by default. The script loads it. The Pester keyword findings in the tests are expected.
 - ⚠ Not run: Windows PowerShell 5.1, the dark title bar, Browse, Open log, a screen reader, 150% scaling, a real high contrast theme, and a held-down Enter key.
 
+### C# version (2026-12-26)
+- ✅ Compiles as C# 5 against the .NET Framework 4.8 reference assemblies, using a newer compiler (Roslyn) held to C# 5.
+- ✅ The real window was clicked through under Wine 9 with Wine Mono, a stand-in for .NET Framework: success, error, folder already there, stopped, preview, bad entries, error on a hidden tab, unexpected error, and Light and Dark. Pages, words, codes and log lines matched the PowerShell version.
+- ⚠ Not run: real Windows, the `csc.exe` that comes with it, a failed prerequisite, a long step, high contrast, and everything listed as not run above. It has no unit tests of its own logic.
+
 ## By hand on Windows
-1. Copy the three template files to a folder. Run `.\template-wizard.ps1` in Windows PowerShell 5.1.
+1. Copy the template files to a folder. Run `.\template-wizard.ps1` in Windows PowerShell 5.1.
 2. Go through it once with only the keyboard, then in light, dark and high contrast, then at 150% scaling.
 3. Create the same folder twice. The second run should end with a warning.
 4. In a normal (not elevated) window, choose a location you can't write to, such as `C:\Windows`. It should show `Error code: 0x80070005`, and the log should hold the same code.
+5. Build the C# version with the command at the top of `template-wizard.cs`, run it, and repeat steps 2 to 4.

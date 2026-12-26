@@ -1,6 +1,6 @@
 <!--
-    Window layout and control styles for template-wizard.ps1.
-    Every color is a DynamicResource that the script fills in, so the theme can change while the window is open.
+    Window layout and control styles for template-wizard.ps1 and template-wizard.cs.
+    Every color is a DynamicResource that the code fills in, so the theme can change while the window is open.
     Sizes are WPF units, which Windows scales with the display setting. Spacing uses multiples of 4.
 -->
 <Window
