@@ -31,5 +31,6 @@ description: Lists every SkillsAndMore skill and when to load it. Use at the sta
 | `session-handoff` | Moving unfinished work to a new chat, another assistant or a teammate, or starting from such a note |
 | `memory-curation` | Cleaning up or re-seeding an assistant's saved memories |
 | `skill-authoring` | Creating, fixing or reviewing a skill |
+| `skill-stress-test` | Testing whether assistants follow the skills, or checking a finished chat against its instructions |
 
 Add one line here for every new skill.

@@ -78,6 +78,11 @@ Every skill folder also has a `tests.md`: the prompts that prove the skill works
   - `scripts.md` — when a skill should bundle a script, and the contract its PowerShell and Python versions share.
   - `template-script.ps1` / `template_script.py` (+ their tests) — matching starting skeletons for a skill's script.
   - `scripts/Test-Skill.ps1` / `scripts/check_skill.py` — skill checker: name, description, header that every tool can read, one SKILL.md per skill, word budget, tests.md, index and README lines, real-looking SSNs. Run before opening a PR.
+- `skills/skill-stress-test/` — test whether fresh assistants follow the skills, or check a finished chat against its instructions. Uses 3 agents by default; say another number to shrink or grow it.
+  - `SKILL.md` — agent table, the two modes, report format.
+  - `core-messages.md` — 8 fixed messages with the expected behavior, so rounds can be compared.
+  - `agent-prompts.md` — folder setup and the prompts for testers, grader and chat checker.
+  - `manual-run.md` — running it by hand where agents aren't available, such as Copilot Chat.
 
 ## Starter prompt
 
