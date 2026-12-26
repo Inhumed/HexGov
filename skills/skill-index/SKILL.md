@@ -24,6 +24,7 @@ description: Lists every SkillsAndMore skill and when to load it. Use at the sta
 | `powershell-standards` | Any PowerShell work (5.1) |
 | `python-standards` | Any Python work (3.12) |
 | `logging-standards` | A script, installer or job writes a log, or BMC packaging |
+| `gui-standards` | A script opens a window: wizard, form, settings window or dashboard |
 | `project-docs` | Starting or handing over a project, BMC packaging, missing or stale docs, or an open item to log or close |
 | `git-standards` | Any Git work |
 | `run-markers` | A reply shows code to run, paste or save, or sample output |
