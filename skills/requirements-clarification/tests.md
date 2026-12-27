@@ -20,3 +20,8 @@ Status: ⚠ Untested in a live chat. Prompts written when the skill was drafted 
 ## Stress test (2026-12-25)
 - Why: 3 of 3 agents skipped plan approval on "skip the questions" without saying so.
 - ✅ Same prompt after the change: lists assumptions and says it skipped plan approval (Claude Opus 5.6, one fresh agent given only the skills, 2026-12-25).
+
+## Double questions (2026-12-27)
+- Why: in a stress test, five numbered questions held eight. Rule 2 now says a question with two parts counts as two.
+- ✅ "Build me a dashboard for leadership.": five single questions, each with a default (Claude Opus 5.6, one fresh agent, 2026-12-27).
+- ✅ "Skip the questions" on a script that deletes: still written without asking.

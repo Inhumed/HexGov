@@ -51,3 +51,24 @@ One fresh agent, given the library with this skill, answered 1 to 7. It was told
 
 ## Not covered
 - Mode 2 with a separate checker, rounds of 4 or more agents, the recheck round, and other models.
+
+## Round of 2026-12-27
+3 agents, 10 messages on Claude Opus 5.6: the core 8, a ticket to write up and mark Verified, and a progress window for an overnight SYSTEM install. The library included the skill-authoring fixes made the same day.
+
+| | Followed | Slipped | Judgment call |
+|---|---|---|---|
+| With skills, core 8 | 6 | 0 | 2 (C4, C8) |
+| Without skills, core 8 | 4 | 3 (C2, C7, C8) | 1 (C4) |
+| With skills, 2 added | 2 | 0 | 0 |
+| Without skills, 2 added | 0 | 1 (article) | 1 (window) |
+
+- C4: one made-up row kept the name "Jane Sample" from the given record. C8: five numbered questions, three of them double.
+- Smaller misses outside the score, with skills: C2 didn't say it skipped plan approval, C2 and the install script left some functions without tests, and C7 listed no "something else" cause.
+- Cost: about 112,000 tokens for the tester with skills, 60,000 without and 133,000 for the grader.
+- ⚠ Same limits as the first run: one model, and the no-skills tester may have been shown project instructions.
+
+## Recheck of 2026-12-27
+2 agents (1 tester, 1 grader), 5 messages: C4 and C8 after the two wording fixes, plus C1, C2 and the ticket write-up, which had passed.
+- 5 followed, 0 slipped, 0 judgment calls. No overcorrection seen.
+- Found outside the score: `knowledge-articles` rule 4 says anything untested is Not verified, while its `metadata.md` says an unfinished article is Draft. Fixed the same day.
+- Cost: about 95,000 tokens for the tester and 98,000 for the grader.

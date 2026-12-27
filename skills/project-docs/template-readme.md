@@ -33,7 +33,7 @@ Parameters: `Get-Help .\<Verb-Noun>.ps1 -Full`
 - Logs: `C:\Install\Logs\<FolderName>\` <!-- or logs/ beside the project -->, named per `logging-standards`
 
 ## Exit codes
-<!-- Delete rows this project can't return. Full list: logging-standards/exit-codes.md. Scripts outside BMC use 0 done, 1 finished with problems, 2 could not run. -->
+<!-- Delete rows this project can't return. Full list: exit-codes.md in logging-standards. Scripts outside BMC use 0 done, 1 finished with problems, 2 could not run. -->
 | Code | Meaning | What to do |
 |---|---|---|
 | 0 | Success | Confirm with the detection method |

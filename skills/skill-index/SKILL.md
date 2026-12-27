@@ -26,6 +26,7 @@ description: Lists every SkillsAndMore skill and when to load it. Use at the sta
 | `logging-standards` | A script, installer or job writes a log, or BMC packaging |
 | `gui-standards` | A script opens a window: wizard, form, settings window or dashboard |
 | `project-docs` | Starting or handing over a project, BMC packaging, missing or stale docs, or an open item to log or close |
+| `knowledge-articles` | Writing up a fix or a task as an article for IT or for customers (employees), or checking an old one |
 | `git-standards` | Any Git work |
 | `run-markers` | A reply shows code to run, paste or save, or sample output |
 | `deliver-code` | Only when you can't write files or run Git (work Copilot): hand back a patch, whole file or apply script. Skip if you have direct access |

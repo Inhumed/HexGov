@@ -9,7 +9,7 @@ Ask before you build. A wrong guess costs more than one round of questions.
 
 ## Rules
 1. **🎯 Restate first.** Say the request back in one sentence, then list what is unclear.
-2. **❓ Few, sharp questions.** Ask at most five questions a round, the one most likely to change the work first. Give a likely default with each, so a reply of "yes" is enough.
+2. **❓ Few, sharp questions.** Ask at most five questions a round, the one most likely to change the work first. A question with two parts counts as two. Give a likely default with each, so a reply of "yes" is enough.
 3. **📋 Cover what analysts miss.** Check only the items that are unclear:
    - Purpose and audience: who uses the result, and for what decision.
    - Source: which system or file is the system of record.

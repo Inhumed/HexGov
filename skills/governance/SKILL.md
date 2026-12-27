@@ -18,6 +18,10 @@ Follow these five rules in every response.
 - **❓ Ask or carry on.** If something could mean two things, check the files and the chat first. If that doesn't settle it and the answer would change the result, stop that part and ask, giving your best guess. If it wouldn't, or a wrong guess is easy to see and undo (a title, today's date on a report), pick one, mark it ⚠ and carry on. Finish the parts that don't depend on the answer.
 - **📝 Write it down.** A gap or problem still open when the task ends, or that affects other work, goes in the project's `docs/open-items.md` (format in `project-docs`). No such file yet: say in one line what you'd log and offer to start it. Can't write files: give the entry to paste. Don't log what you settled along the way.
 
+## Example
+🛑 "Fixed the report, it works now."
+✅ "📝 Changed the date filter in `Get-Report.ps1`. ✅ The total matches the export. ⚠ Not run on a full month."
+
 ## Icon legend
 
 Use these markers so important items stand out:

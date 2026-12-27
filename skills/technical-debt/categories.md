@@ -7,7 +7,7 @@ Read during a sweep. Each category lists what to look for and how to check it. T
 - Check: search script folders for drive letters, server names and `Write-Host`-only output; compare scripts with the same name in different folders.
 
 ## 📦 Packages and deployment
-- Outdated app versions; no detection rule or uninstall step; manual install steps; packages with no README or deployment section (`project-docs`); installers outside the `C:\Install` layout (`logging-standards/folders.md`).
+- Outdated app versions; no detection rule or uninstall step; manual install steps; packages with no README or deployment section (`project-docs`); installers outside the `C:\Install` layout (`folders.md` in `logging-standards`).
 - Check: list package folders with their newest file date; look for an uninstall script and README in each.
 
 ## 💻 Endpoints and infrastructure
@@ -28,7 +28,7 @@ Read during a sweep. Each category lists what to look for and how to check it. T
 
 ## 🎫 ITSM data and configuration (JSM)
 - Incidents that recur with no linked problem record; duplicate or unused request types and categories; stale assets or CMDB items; custom workflows or fields that block upgrades; automation rules nobody owns.
-- Check, with JSM exports (cite each JQL per `review-report/citations.md`):
+- Check, with JSM exports (cite each JQL per `citations.md` in `review-report`):
   - Recurring incidents: `project = <KEY> AND issuetype = Incident AND created >= -90d`, exported with Summary and Linked issues. Group similar summaries; 5 or more with no linked problem is a finding.
   - Unused request types: `project = <KEY> AND created >= -180d`, counted by request type against the full list in project settings.
 - Rovo can draft the JQL and point to patterns, but cite the export, not Rovo's summary.

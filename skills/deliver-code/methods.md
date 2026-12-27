@@ -36,7 +36,7 @@ git commit -m '<type: summary>'
 
 ## Apply script
 - Only when a patch or whole file can't do the job. Follow `powershell-standards`. The delivered name is `<Verb>-<Noun>-r<N>.ps1`; a copy committed to the repository drops `-r<N>`.
-- It previews by default and changes nothing without `-Execute`, an exception to decision 0007 for hand-delivered scripts (decision 0009). A preview ends with the project's dry-run exit code, never the success code. Don't deliver an apply script until that code is known; ask if the profile doesn't give it.
+- It previews by default and changes nothing without `-Execute`, an exception to `powershell-standards` for hand-delivered scripts. A preview ends with the project's dry-run exit code, never the success code. Don't deliver an apply script until that code is known; ask if the profile doesn't give it.
 - With `-Execute` it checks every base hash first and stops on any mismatch, sets each changed file aside, makes the change, then checks every result hash.
 - Write bytes with `[System.IO.File]::WriteAllBytes` or `WriteAllText` with an explicit encoding. `Set-Content` and `Out-File` in 5.1 change encodings.
 - Skeleton (⚠ untested as a template; test each script made from it):

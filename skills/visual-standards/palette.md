@@ -1,6 +1,6 @@
 # Palette
 
-Read when coloring a chart or diagram. These colors work on both light and dark backgrounds and were checked for color-blind separation with a palette validator (adjacent pairs, both modes). Use them in this order; never cycle or invent a ninth.
+Read when coloring a chart or diagram. These colors work on both light and dark backgrounds and were checked for color-blind separation with a palette validator (adjacent pairs, both modes). Use them in this order; never cycle or invent a seventh.
 
 ## Series colors (in order)
 | Slot | Hue | Light background | Dark background |

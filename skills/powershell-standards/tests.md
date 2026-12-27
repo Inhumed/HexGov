@@ -58,3 +58,7 @@ Why: rule 3 asked for `-WhatIf` everywhere, but the deployment wrapper previews 
 - Why: `template.ps1` failed the linter settings beside it, 3 warnings.
 - ✅ Now 0 warnings with PSScriptAnalyzer 1.23.0, and exit codes 0 and 2 still work (pwsh 7.4.6, Linux). ⚠ Not run on Windows PowerShell 5.1. The Pester tests were not run.
 - The settings file now explains why Pester 5 `Should` lines are flagged. No rule was loosened.
+
+## Skill-authoring check (2026-12-27)
+- Removed a decision number that a pasted skill can't open. The rule is unchanged.
+- ⚠ Prompts above not re-run.

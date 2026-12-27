@@ -2,7 +2,7 @@
 
 For people, not the model. Layout from `skill-authoring/tests.md`.
 
-Status: ⚠ Untested in a live chat. A self-review was done when the skill was written.
+Status: ⚠ Prompts 1 and 3 to 5 passed with a fresh Claude session (2026-12-20); 2 miscounted a total. Copilot is untested.
 
 ## Should use the skill
 | # | Prompt | Expected | Without skill | With skill | Model / tool, date |
@@ -38,3 +38,7 @@ Status: ⚠ Untested in a live chat. A self-review was done when the skill was w
 ## Stress test (2026-12-25)
 - Why: "fix the easy ones while you're in there" clashed with the read-only sweep.
 - ✅ Same prompt after the change: finishes the sweep, lists the easy fixes and waits (Claude Opus 5.6, one fresh agent given only the skills, 2026-12-25).
+
+## Skill-authoring check (2026-12-27)
+- Pointers into another skill's folder now name the skill instead of using a path, so they still make sense when this skill is pasted alone. The rules are unchanged.
+- ⚠ Prompts above not re-run.

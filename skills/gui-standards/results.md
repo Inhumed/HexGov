@@ -32,7 +32,7 @@ Same names as the log levels in `logging-standards`, so the screen and the log m
 2. **Log the same code** in the same words, on the line for the item that failed and on the result line.
 3. **Pass it on unchanged.** Use the code from whatever failed:
    - Installer or other program: its exit code, such as `1603`.
-   - Deployment wrapper package: the wrapper's code, such as `70010`, with its meaning from `logging-standards/exit-codes.md`.
+   - Deployment wrapper package: the wrapper's code, such as `70010`, with its meaning from `exit-codes.md` in `logging-standards`.
    - PowerShell or Windows: the innermost exception's `HResult` in hex, such as `0x80070005` (`Get-ErrorCode` in the template).
    - `0x80131500` and `0x80131501` are what .NET gives any plain error. They say nothing, so treat them as no code.
 4. **🛑 Never invent a code or a meaning.** No code: leave the line out. Meaning unknown: show the code and the original message.

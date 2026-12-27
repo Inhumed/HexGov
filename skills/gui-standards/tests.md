@@ -41,3 +41,7 @@ Status: ⚠ Tried once by a fresh assistant, before the last fixes. Not yet run 
 3. Create the same folder twice. The second run should end with a warning.
 4. In a normal (not elevated) window, choose a location you can't write to, such as `C:\Windows`. It should show `Error code: 0x80070005`, and the log should hold the same code.
 5. Build the C# version with the command at the top of `template-wizard.cs`, run it, and repeat steps 2 to 4.
+
+## Skill-authoring check (2026-12-27)
+- Pointers into another skill's folder now name the skill instead of using a path, so they still make sense when this skill is pasted alone. The rules are unchanged.
+- ⚠ Prompts above not re-run.

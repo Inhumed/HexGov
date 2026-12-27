@@ -2,7 +2,7 @@
 
 For people, not the model. Layout from `skill-authoring/tests.md`.
 
-Status: ⚠ Untested in a live chat. Prompts written in the 2026-12 library review.
+Status: ⚠ Prompts 1 to 3 and 11 to 20 passed with fresh Claude agents (2026-12-20 to 2026-12-25). 5 to 10, auto-loading and Copilot are untested.
 
 ## Should use the skill
 | # | Prompt | Expected | Without skill | With skill | Model / tool, date |
@@ -78,3 +78,7 @@ Why: nothing always-on said to check finished work against the request, or not t
 
 - The asking rule made little difference here, because this model already asks well. The log is the clear gain.
 - ⚠ Not run in Copilot or on a weaker model, and auto-loading wasn't tested.
+
+## Skill-authoring check (2026-12-27)
+- Added a short example, because `skill-authoring` step 4 asks for one and this skill had none. The body is now 593 words.
+- ✅ The version with the example was used in the 2026-12-27 round in `skill-stress-test/tests.md`: no slips on the governance points. ⚠ That doesn't show the example itself helped.

@@ -25,7 +25,7 @@ Apply these rules, plus `coding-principles`, to every PowerShell script, functio
 - Use `-ErrorAction SilentlyContinue` only where a missing item is normal, and test the result.
 - Anything that changes or deletes supports `-WhatIf`:
   ✅ `[CmdletBinding(SupportsShouldProcess)]` with `if ($PSCmdlet.ShouldProcess($Path, 'Remove')) { ... }`
-- Exception: the deployment wrapper previews by default, acts only with `-Execute`, and ends a preview with 70024 (decision 0011). Other scripts act by default, except `deliver-code` apply scripts.
+- Exception: the deployment wrapper previews by default, acts only with `-Execute`, and ends a preview with 70024. Other scripts act by default, except `deliver-code` apply scripts.
 
 ## 4. 🎛 Parameters
 - Typed and validated; nothing hardcoded (paths, servers, dates).
