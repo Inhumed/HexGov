@@ -62,3 +62,9 @@ Status: ⚠ Untested in a live chat. A self-review was done when the skill was w
 ## Second stress test (2026-12-25)
 - Why: an agent recorded the "without the skill" results before running them, and "skip the questions" and when to commit weren't covered. ⚠ Not re-run after the change.
 - ✅ `template-script.ps1` now passes the linter settings in `powershell-standards`. Same results and exit codes as the Python version on two folders (pwsh 7.4.6, Linux).
+
+## Skill-authoring check (2026-12-27)
+- All 26 skills here: 0 checker errors, and 22 warnings for being over the 400-word target. None is over 600.
+- Read by hand for what the checker can't see: paths into another skill's folder or `docs/`, a missing example, and out-of-date status lines. Fixed, with a note in each skill's `tests.md`. `scripts.md` and `template-script.ps1` had the same path problem.
+- Accepted as they are: `skill-index` has no example, and the always-on skills have an always-on check in place of near misses.
+- ⚠ Still open: most skills haven't had their own test prompts run (steps 3 and 6), so they stay ⚠.

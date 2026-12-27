@@ -2,7 +2,7 @@
 
 For people, not the model. Layout from `skill-authoring/tests.md`.
 
-Status: ⚠ Untested in a live chat. A self-review was done when the skill was written.
+Status: ⚠ Prompts 1 to 4 passed with a fresh Claude session (2026-12-20). Prompt 5 as written and Copilot are untested.
 
 ## Should use the skill
 | # | Prompt | Expected | Without skill | With skill | Model / tool, date |

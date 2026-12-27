@@ -21,7 +21,7 @@ Worked example: `scripts/Test-Skill.ps1` and `scripts/check_skill.py`.
 2. **Same result.** The same fields, with `-AsJson` / `--json` giving identical JSON. A parity test compares the two whenever PowerShell is installed.
 3. **Exit codes.** 0 = done, 1 = finished with problems (something flagged), 2 = could not run, per `logging-standards` rule 8.
 4. **Never prompt.** An agent runs it unattended, so no `Read-Host` or `input()`.
-5. **Read-only by default.** A script that changes things supports `-WhatIf` in PowerShell, and in Python only acts when given `--write` (see `docs/decisions/0007-dry-run-defaults.md`).
+5. **Read-only by default.** A script that changes things supports `-WhatIf` in PowerShell, and in Python only acts when given `--write`.
 6. **Short output.** Summary first, details capped, since an LLM often reads it.
 7. **Clear errors.** Say what failed and what to do next.
 8. **Safe data.** Fake data in tests, IDs masked in output, values never echoed (see `phi-safety`).
@@ -30,4 +30,4 @@ Worked example: `scripts/Test-Skill.ps1` and `scripts/check_skill.py`.
 ## Language rules
 - **PowerShell:** follow `powershell-standards` in full. Target 5.1.
 - **Python 3.12:** standard library by default. pandas, openpyxl, matplotlib, python-docx and python-pptx are allowed when the job truly needs one; list it in the docstring. Use type hints, a docstring on every function, `pathlib` for paths, `logging` to stderr, and `main()` returning the exit code. Tests use `unittest`.
-- Both follow `coding-principles`. Two versions of the same logic is a deliberate exception to the rule of three (see `docs/decisions/0001-two-language-skill-scripts.md`), so keep scripts small.
+- Both follow `coding-principles`. Two versions of the same logic is a deliberate exception to the rule of three because some places can't run PowerShell, so keep scripts small.

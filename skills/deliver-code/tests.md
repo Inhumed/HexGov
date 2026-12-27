@@ -40,3 +40,8 @@ Status: ⚠ Untested in a live chat. Rebuilt from the repo owner's earlier Copil
 
 ## Second stress test (2026-12-25)
 - Why: nothing covered handing over a file when chat text is the only way, or that `git diff` shows nothing for a new file. ⚠ Not re-run after the change.
+
+## Skill-authoring check (2026-12-27)
+- Pointers into another skill's folder now name the skill instead of using a path, so they still make sense when this skill is pasted alone. The rules are unchanged.
+- ⚠ Prompts above not re-run.
+- `methods.md` no longer cites decision numbers, which a pasted skill can't open.

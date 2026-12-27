@@ -7,7 +7,7 @@
     Follows powershell-standards plus the skill-script contract in scripts.md.
     Its twin is template_script.py: same parameters, result fields and exit codes.
     Exit codes: 0 = nothing flagged, 1 = something flagged, 2 = the script could not run.
-    Read-only. If the real job changes files, add -WhatIf support as in powershell-standards/template.ps1.
+    Read-only. If the real job changes files, add -WhatIf support as in template.ps1 in powershell-standards.
 
 .PARAMETER Path
     Folder of .md files to measure.

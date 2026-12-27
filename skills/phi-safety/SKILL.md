@@ -27,7 +27,7 @@ Treat any of these as sensitive when tied to a person (based on HIPAA's 18 ident
 - A password or key in a chat, ticket or file: don't repeat it, leave it out of your output, and suggest changing it.
 
 ## 3. 🔁 Replace it
-- Tests, examples, docs and demos use clearly fake data only. See `fake-sample-data.md`.
+- Tests, examples, docs and demos use clearly fake data only. See `fake-sample-data.md`. Don't reuse any value from a given record, not even a name or a date.
   ✅ `John Sample`, `MBR-000123`, `000-12-3456` 🛑 anything copied from a real record
 - Fake values should be obviously fake: `Sample`/`Test` names, `example.com` emails, 555-01xx phone numbers, SSNs starting `000`.
 

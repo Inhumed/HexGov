@@ -41,3 +41,8 @@ Status: ⚠ Untested in a live chat. Baseline and expected results come from a s
 
 - ⚠ Afterwards added "a question the user is answering right now" to what isn't logged, because 1 of 2 agents logged a question it had just asked. Not re-tested.
 - ⚠ Not run in Copilot.
+
+## Skill-authoring check (2026-12-27)
+- Pointers into another skill's folder now name the skill instead of using a path, so they still make sense when this skill is pasted alone. The rules are unchanged.
+- ⚠ Prompts above not re-run.
+- The description was exactly 400 characters. It is now under 400, as step 4 asks.

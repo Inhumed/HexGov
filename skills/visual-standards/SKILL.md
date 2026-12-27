@@ -16,7 +16,7 @@ A visual earns its place by making one point faster than a sentence or a table c
 
 ## Rules
 1. **🎯 One message per visual,** stated in its title.
-2. **🔢 Real, cited data only.** A source line under every chart, per `review-report/citations.md`. Never make up numbers, even "for illustration", and never fill a Venn region without a real count.
+2. **🔢 Real, cited data only.** A source line under every chart, per `citations.md` in `review-report`. Never make up numbers, even "for illustration", and never fill a Venn region without a real count.
 3. **📏 Honest scales.** Bars start at zero. Label units and the time window. No 3D, no dual axes: for two measures, draw two charts over the same time axis and say why.
 4. **🎨 Color carries meaning.** Use `palette.md` in its order. Red, amber and green are kept for status and always come with a label or icon, so nothing relies on color alone.
 5. **🪧 A table when it's clearer:** fewer than about five values, or values people need to look up. If the user names a chart type, draw it if it's honest, with the table beside it.

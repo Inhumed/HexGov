@@ -63,6 +63,11 @@ Every skill folder also has a `tests.md`: the prompts that prove the skill works
   - `SKILL.md` — the 9 rules, example and self-check.
   - `open-items.md` — format and rules for a project's `docs/open-items.md`, the log of unanswered questions and known problems.
   - `template-readme.md` / `template-changelog.md` — copy into a project as `README.md` / `CHANGELOG.md`.
+- `skills/knowledge-articles/` — support articles that explain how to fix an issue or do a task, for IT staff or for customers (employees). Load when a solved problem should be written up or an article is out of date.
+  - `SKILL.md` — 6 steps and 9 rules, based on KCS (Knowledge-Centered Success).
+  - `metadata.md` — the 9 fields, why each is there, status values, review dates and where they go in Confluence and Word.
+  - `template-fix.md` / `template-how-to.md` — layouts for IT articles.
+  - `template-customer.md` — one plain layout for customers, for a task or a simple fix.
 - `skills/git-standards/` — Git rules for commits, branches, GitHub or share remotes, secrets and Windows files. Load whenever a task involves Git.
   - `SKILL.md` — rules 1-8 and LLM guardrails.
   - `remotes.md` — creating a share remote, GitHub and share practices. Read when setting up a remote or merging.
