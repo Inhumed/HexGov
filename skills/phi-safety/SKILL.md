@@ -1,6 +1,6 @@
 ---
 name: phi-safety
-description: Spots, stops, replaces and redacts protected health information (PHI) and other member data. Use in every chat; always on, and most of all when data, files, logs, screenshots or test examples appear. Not a replacement for company privacy policy or HIPAA review.
+description: Spots, stops, replaces and redacts protected health information (PHI) and other member data. Use in every chat, from the first response, even when no data is in sight; always on. Not a replacement for company privacy policy or HIPAA review.
 ---
 
 # PHI Safety
