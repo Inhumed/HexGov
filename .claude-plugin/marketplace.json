@@ -1,12 +1,12 @@
 {
-  "name": "skillsandmore",
-  "description": "The SkillsAndMore skill library, packaged as one Claude plugin.",
+  "name": "hexgov",
+  "description": "The HexGov skill library, packaged as one Claude plugin.",
   "owner": {
     "name": "Inhumed"
   },
   "plugins": [
     {
-      "name": "skillsandmore",
+      "name": "hexgov",
       "source": "./",
       "description": "Portable governance and working skills for Claude."
     }
