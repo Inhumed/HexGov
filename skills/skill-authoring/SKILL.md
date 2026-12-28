@@ -1,6 +1,6 @@
 ---
 name: skill-authoring
-description: Creates, revises or reviews a SkillsAndMore skill (SKILL.md) so it follows the shared format and works in any LLM and in the Claude plugin. Use when asked to write a new skill, turn a repeated workflow into a skill, or fix a skill that isn't loaded or followed. Not for simply using an existing skill.
+description: Creates, revises or reviews a HexGov skill (SKILL.md) so it follows the shared format and works in any LLM and in the Claude plugin. Use when asked to write a new skill, turn a repeated workflow into a skill, or fix a skill that isn't loaded or followed. Not for simply using an existing skill.
 ---
 
 # Skill Authoring

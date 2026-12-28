@@ -5,7 +5,7 @@
 - **Replaces:** none
 
 ## Context
-The earlier Copilot setup had 16 laws (SEP, EDIR, GOV and others). They overlapped, cost tokens in every chat, and were hard to check against. SkillsAndMore skills must also work pasted into any LLM.
+The earlier Copilot setup had 16 laws (SEP, EDIR, GOV and others). They overlapped, cost tokens in every chat, and were hard to check against. HexGov skills must also work pasted into any LLM.
 
 ## Decision
 Keep 5 concrete rules plus an icon legend in `skills/governance/SKILL.md`. `skills/governance/law-mapping.md` shows where each old law went. PEOPLE-LAW-01 (participant protection) is dropped for this project at the repo owner's request.

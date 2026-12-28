@@ -1,4 +1,4 @@
-"""Check SkillsAndMore skill folders against the skill-authoring rules.
+"""Check HexGov skill folders against the skill-authoring rules.
 
 Python twin of Test-Skill.ps1: same checks, same output fields, same exit codes.
 Read-only: it never changes a file.
@@ -22,7 +22,7 @@ from pathlib import Path
 # Limits come from skills/skill-authoring/SKILL.md step 4.
 NAME_PATTERN = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 NAME_MAX_CHARS = 64  # Agent Skills standard limit.
-DESCRIPTION_MAX_CHARS = 400  # SkillsAndMore rule; the standard allows 1024.
+DESCRIPTION_MAX_CHARS = 400  # HexGov rule; the standard allows 1024.
 # Unquoted YAML breaks or gets cut short on these. Some tools forgive it; strict ones don't.
 YAML_SAFE_START = re.compile(r"^[A-Za-z0-9]")
 YAML_BREAKING = re.compile(r":(\s|$)|\s#")
@@ -230,7 +230,7 @@ def format_text(result: dict) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     """Parse arguments, run the checks, print the result and return the exit code."""
-    parser = argparse.ArgumentParser(description="Check SkillsAndMore skills against the skill-authoring rules.")
+    parser = argparse.ArgumentParser(description="Check HexGov skills against the skill-authoring rules.")
     parser.add_argument("--path", default=".", help="Repo root that holds the skills folder. Default: current folder.")
     parser.add_argument("--skill", help="Check only this skill folder.")
     parser.add_argument("--json", action="store_true", help="Print the full result as JSON.")

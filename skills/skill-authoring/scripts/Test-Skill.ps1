@@ -1,7 +1,7 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-    Checks SkillsAndMore skill folders against the skill-authoring rules.
+    Checks HexGov skill folders against the skill-authoring rules.
 
 .DESCRIPTION
     PowerShell twin of check_skill.py: same checks, same result fields, same exit codes.
@@ -18,7 +18,7 @@
     Output the full result as JSON, identical in shape to check_skill.py --json.
 
 .EXAMPLE
-    .\Test-Skill.ps1 -Path 'C:\Repos\Inhumed-SkillsAndMore'
+    .\Test-Skill.ps1 -Path 'C:\Repos\HexGov'
     Returns the summary object; see its Findings property for details.
 
 .EXAMPLE
@@ -40,7 +40,7 @@ $ErrorActionPreference = 'Stop'
 # Limits come from skills/skill-authoring/SKILL.md step 4.
 $NamePattern = '^[a-z0-9]+(-[a-z0-9]+)*$'
 $NameMaxChars = 64          # Agent Skills standard limit.
-$DescriptionMaxChars = 400  # SkillsAndMore rule; the standard allows 1024.
+$DescriptionMaxChars = 400  # HexGov rule; the standard allows 1024.
 # Unquoted YAML breaks or gets cut short on these. Some tools forgive it; strict ones don't.
 $YamlSafeStart = '^[A-Za-z0-9]'
 $YamlBreaking = ':(\s|$)|\s#'
@@ -359,7 +359,7 @@ function Test-SkillLibrary {
         Check only this skill folder.
 
     .EXAMPLE
-        Test-SkillLibrary -Path 'C:\Repos\Inhumed-SkillsAndMore'
+        Test-SkillLibrary -Path 'C:\Repos\HexGov'
     #>
     param(
         [Parameter(Mandatory)][ValidateNotNullOrEmpty()][string]$Path,

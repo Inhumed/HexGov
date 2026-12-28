@@ -1,4 +1,4 @@
-# SkillsAndMore .gitattributes (from skills/git-standards/gitattributes.template)
+# HexGov .gitattributes (from skills/git-standards/gitattributes.template)
 
 # Let Git normalize text files it detects.
 * text=auto

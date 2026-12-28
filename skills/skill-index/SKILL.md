@@ -1,6 +1,6 @@
 ---
 name: skill-index
-description: Lists every SkillsAndMore skill and when to load it. Use at the start of each thread to decide which skills a task needs. Not a replacement for the skills themselves.
+description: Lists every HexGov skill and when to load it. Use at the start of each thread to decide which skills a task needs. Not a replacement for the skills themselves.
 ---
 
 # Skill Index
