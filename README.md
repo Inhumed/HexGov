@@ -1,4 +1,6 @@
-# SkillsAndMore
+# HexGov
+
+![HexGov banner: a copper hexagon machine with ants walking through glass tubes around a glowing keyhole](assets/hexgov-social-preview.png)
 
 Portable governance and working skills, written in plain Markdown so they work in Claude, Copilot or any other LLM.
 
@@ -94,13 +96,14 @@ Every skill folder also has a `tests.md`: the prompts that prove the skill works
   - `core-messages.md` — 8 fixed messages with the expected behavior, so rounds can be compared.
   - `agent-prompts.md` — folder setup and the prompts for testers, grader and chat checker.
   - `manual-run.md` — running it by hand where agents aren't available, such as Copilot Chat.
+- `assets/` — HexGov artwork: the README and social preview banner, the icon (PNG and SVG), a simplified icon for small sizes, and a favicon.
 
 ## Starter prompt
 
 For chat tools that can't read this repo, such as Copilot Chat: upload `AGENTS.md`, `skills/skill-index/SKILL.md`, `skills/governance/SKILL.md`, `skills/phi-safety/SKILL.md` and the skills the task needs. Then send this first:
 
 ```
-Follow AGENTS.md for the SkillsAndMore skills I uploaded. Name the active skills in your first reply.
+Follow AGENTS.md for the HexGov skills I uploaded. Name the active skills in your first reply.
 ```
 
 ## Use in Claude
@@ -108,13 +111,13 @@ Follow AGENTS.md for the SkillsAndMore skills I uploaded. Name the active skills
 This repo is also a Claude plugin (`.claude-plugin/`), so one import adds every skill in `skills/`.
 
 1. In Claude, open **Customize > Plugins > Add > Add marketplace**.
-2. Enter `Inhumed/Inhumed-SkillsAndMore`.
-3. Select **SkillsAndMore**, then **Add**.
+2. Enter `Inhumed/HexGov`.
+3. Select **HexGov**, then **Add**.
 4. Optional: turn on **Sync automatically** for the marketplace, so merged changes arrive on their own.
 5. A plugin doesn't load `AGENTS.md`, so add this line to your personal preferences in Claude's settings:
 
 ```
-At the start of every chat, load the governance and phi-safety skills from the SkillsAndMore plugin and follow them throughout. Load other SkillsAndMore skills only when the task needs them, and name the active skills in your first reply.
+At the start of every chat, load the governance and phi-safety skills from the HexGov plugin and follow them throughout. Load other HexGov skills only when the task needs them, and name the active skills in your first reply.
 ```
 
 ⚠ This setup worked in the Claude app on 2026-12-23, but importing from this address hasn't been tested yet. The app imports every `SKILL.md` it finds under `skills/`, at any depth, so test samples use another file name.
@@ -140,7 +143,7 @@ Follow `skills/skill-authoring/SKILL.md`. A file meant only for people, like `te
 
 ## Repository
 
-Public repo: https://github.com/Inhumed/Inhumed-SkillsAndMore. Changes follow `skills/git-standards/SKILL.md`: short-lived branches, `type: summary` commits, and pull requests into `main`.
+Public repo: https://github.com/Inhumed/HexGov. Changes follow `skills/git-standards/SKILL.md`: short-lived branches, `type: summary` commits, and pull requests into `main`.
 
 ## License
 
