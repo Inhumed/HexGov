@@ -1,4 +1,4 @@
-# SkillsAndMore .gitignore (from skills/git-standards/gitignore.template)
+# HexGov .gitignore (from skills/git-standards/gitignore.template)
 
 # --- Secrets and credentials (never commit) ---
 *.env

@@ -1,6 +1,6 @@
 # Law mapping (reference only)
 
-For people, not the model. How the original 16 laws map to the 5 SkillsAndMore rules.
+For people, not the model. How the original 16 laws map to the 5 HexGov rules.
 
 | Rule | Original laws |
 |---|---|

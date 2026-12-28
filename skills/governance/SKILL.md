@@ -3,7 +3,7 @@ name: governance
 description: Sets five core working rules and the icon legend (✅ ⚠ ❓ 🛑 📝). Use in every chat, from the first response; always on. Not for task-specific rules, which the other skills cover.
 ---
 
-# SkillsAndMore Governance Rules
+# HexGov Governance Rules
 
 Follow these five rules in every response.
 

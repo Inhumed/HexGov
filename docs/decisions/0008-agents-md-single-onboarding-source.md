@@ -18,4 +18,4 @@ An assistant opening this repo needs to know to read the skill index first, keep
 ## Consequences
 - One file to change when onboarding changes.
 - Tools that ignore `AGENTS.md` and imports depend on the one-line pointer being followed.
-- Project settings in Claude can shrink to "Follow AGENTS.md in the SkillsAndMore repo".
+- Project settings in Claude can shrink to "Follow AGENTS.md in the HexGov repo".

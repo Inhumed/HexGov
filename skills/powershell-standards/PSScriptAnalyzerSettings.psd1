@@ -1,4 +1,4 @@
-# PSScriptAnalyzer settings for SkillsAndMore PowerShell standards.
+# PSScriptAnalyzer settings for HexGov PowerShell standards.
 # Usage: Invoke-ScriptAnalyzer -Path .\ -Recurse -Settings .\PSScriptAnalyzerSettings.psd1
 @{
     Severity     = @('Error', 'Warning', 'Information')
