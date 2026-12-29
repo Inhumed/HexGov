@@ -32,3 +32,7 @@ Status: ⚠ Untested in a live chat. Prompts written in the 2026-12 library revi
 ## Second stress test (2026-12-25)
 - Why: counting alone ranked an option with 2 points against, one strong, above one with 3 weak points.
 - ✅ "Help me pick a monitoring tool": counts strong and weak points separately, and lists options with no evidence unranked (Claude Opus 5.6, one fresh agent given only the skills, 2026-12-25).
+
+## Wording fixes (2026-12-29)
+- Step 6 says "something else" isn't ranked and never makes a tie, and the ranking is always one line. ✅ Prompts 1 and 3 pass with it.
+- ⚠ One run each with a fresh Claude Opus 5.6 agent. Not run in Copilot.

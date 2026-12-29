@@ -62,3 +62,7 @@ Why: rule 3 asked for `-WhatIf` everywhere, but the deployment wrapper previews 
 ## Skill-authoring check (2026-12-27)
 - Removed a decision number that a pasted skill can't open. The rule is unchanged.
 - ⚠ Prompts above not re-run.
+
+## Wording fixes (2026-12-29)
+- Rule 3 now lists msiexec 1707 as a success, matching `logging-standards`. ✅ Prompt 6 passes with it.
+- ⚠ One run each with a fresh Claude Opus 5.6 agent. Not run in Copilot.

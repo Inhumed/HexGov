@@ -25,3 +25,7 @@ Status: ⚠ Untested in a live chat. Prompts written when the skill was drafted 
 - Why: in a stress test, five numbered questions held eight. Rule 2 now says a question with two parts counts as two.
 - ✅ "Build me a dashboard for leadership.": five single questions, each with a default (Claude Opus 5.6, one fresh agent, 2026-12-27).
 - ✅ "Skip the questions" on a script that deletes: still written without asking.
+
+## Wording fixes (2026-12-29)
+- Rule 2 says each question asks for one thing, because replies joined two to stay under five. Rule 3 asks whether a new job or tool is needed, only when it must be kept running. ✅ Prompts 1 to 3, and `implementation-planning` prompt 6, gave five single questions each. ⚠ Self-graded.
+- ⚠ One run each with a fresh Claude Opus 5.6 agent. Not run in Copilot.
