@@ -102,11 +102,36 @@ Every skill folder also has a `tests.md`: the prompts that prove the skill works
 
 ## Starter prompt
 
-For chat tools that can't read this repo, such as Copilot Chat: upload `AGENTS.md`, `skills/skill-index/SKILL.md`, `skills/governance/SKILL.md`, `skills/phi-safety/SKILL.md` and the skills the task needs. Then send this first:
+Pick the version that fits the chat tool.
+
+### Chat tools that take separate files
+
+Upload `AGENTS.md`, `skills/skill-index/SKILL.md`, `skills/governance/SKILL.md`, `skills/phi-safety/SKILL.md` and the skills the task needs. Then send this first:
 
 ```
 Follow AGENTS.md for the HexGov skills I uploaded. Name the active skills in your first reply.
 ```
+
+### Copilot 365
+
+Copilot 365 won't take a `.zip`, so upload the whole library as one renamed file:
+
+1. Get the ZIP: on GitHub, **Code > Download ZIP**.
+2. Rename it from `<name>.zip` to `<name>.zip.log`. If Windows hides the `.zip` part, turn on **View > Show > File name extensions** in File Explorer first.
+3. In a new chat, attach the file and send this as the first message:
+
+```
+The attached .zip.log file is my skills library. It is a ZIP file, not a log. I renamed it so it could be uploaded.
+
+1. Change the name back to .zip and extract everything into a new folder, keeping the folder structure.
+2. Find AGENTS.md in the extracted files. Read it and follow it for this whole chat. The paths in it start from the folder it is in.
+3. Open other skill files from the extracted folder when a task needs them. If the extracted files are gone later in the chat, extract the attachment again.
+
+If a step fails, stop and tell me which one. Don't guess what a file says.
+In your first reply, tell me how many SKILL.md files you found and name the active skills.
+```
+
+⚠ The unzip steps are checked, but this prompt hasn't been tried in Copilot 365 yet.
 
 ## Use in Claude
 
