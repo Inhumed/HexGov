@@ -97,6 +97,8 @@ Every skill folder also has a `tests.md`: the prompts that prove the skill works
   - `agent-prompts.md` — folder setup and the prompts for testers, grader and chat checker.
   - `manual-run.md` — running it by hand where agents aren't available, such as Copilot Chat.
 - `assets/` — HexGov artwork: the README and social preview banner, the icon (PNG and SVG), a simplified icon for small sizes, and a favicon.
+- `docs/briefs/` — files to give an assistant so it can build something with you.
+  - `bmc-packaging-builder.md` — interviews you, studies copies of BMC operational rules and drafts the `bmc-packaging` skill.
 
 ## Starter prompt
 
