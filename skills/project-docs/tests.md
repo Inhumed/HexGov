@@ -46,3 +46,7 @@ Status: ⚠ Untested in a live chat. Baseline and expected results come from a s
 - Pointers into another skill's folder now name the skill instead of using a path, so they still make sense when this skill is pasted alone. The rules are unchanged.
 - ⚠ Prompts above not re-run.
 - The description was exactly 400 characters. It is now under 400, as step 4 asks.
+
+## Wording fixes (2026-12-29)
+- Rule 6 says to remind the user when docs and code are out of step. ✅ Prompt 3 now gives the reminder. ❓ It offered the `Get-Help` pointer instead of making the change.
+- ⚠ One run each with a fresh Claude Opus 5.6 agent. Not run in Copilot.
