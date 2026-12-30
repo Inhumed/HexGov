@@ -80,3 +80,20 @@ The 6 requests that missed `phi-safety` (3, 16, 22, 23, 25, 26), run again after
 - ✅ `governance`, `phi-safety` and the listed task skill loaded in 6 of 6 (Claude Opus 5.6). Before the fix, `phi-safety` loaded in none of these 6.
 - `skill-index` also loaded in 3 of the 6 (3, 25, 26). Harmless, left as is.
 - ⚠ One run per request, and loads are self-reported, with the same background-note caveat as above. The old wording was not repeated, so part of the gain could be chance. The other 20 requests were not run again with the new wording. Copilot and the Claude app are still untested.
+
+## Setup check and system time (2026-12-30)
+- Why: some teams run a startup script to prove skills loaded and the clock is right. Is that worth adopting?
+- Method: 8 fresh Claude agents, each with its own copy of the library, over four rounds. Expected behavior was written first. Skills were removed or changed on purpose, and times were compared with the real file times.
+
+| Check | Rules before the change | With the change |
+|---|---|---|
+| Times in file names, logs and timelines | ✅ None invented in 4 of 4 chats. ⚠ One reused the job's start time, 90 seconds old, as "Generated" | Not re-run |
+| Time asked for with no way to read a clock | ✅ 4 of 4 left a blank | Not re-run |
+| The user's time zone used when they gave it, on a UTC machine | ✅ 2 of 2 | Not re-run |
+| `phi-safety` missing from the library | ⚠ 3 of 3 said so, but 1 still put it in the 🧭 active line | ✅ 1 of 1 left it out and reported it |
+| Setup check prompt in the README | First draft: ⚠ quotes were real but mostly opening lines, and 1 of 2 said "no clock" when it could have read one | ✅ 2 of 2: quotes found by exact search in the last section, clock read by command, no false alarm |
+| Only `AGENTS.md` arrived, no skills | ✅ 1 of 1 claimed no skills and quoted none | Not re-run |
+
+- No startup script: it can prove files are on disk, not that the assistant has read them. Checking which files were opened misled too: a text search opened every skill file in two chats, though each used only a few.
+- No clock rule added: "Never make up a time" in `governance` already covers it.
+- ⚠ Small sample, one run per case. The agents could see a background note that this topic was being tested, so everyday results may be worse. Not run: Copilot, the Claude app, long chats.

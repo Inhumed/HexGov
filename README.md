@@ -149,6 +149,22 @@ At the start of every chat, load the governance and phi-safety skills from the H
 
 ⚠ This setup worked in the Claude app on 2026-12-23, but importing from this address hasn't been tested yet. The app imports every `SKILL.md` it finds under `skills/`, at any depth, so test samples use another file name.
 
+## Check that a chat loaded them
+
+The `🧭 HexGov active` line is only the assistant's word. When it matters, such as a new tool, a fresh upload or a long chat, paste this:
+
+```
+Check your setup. For steps 1 and 2, answer from what is already in this chat and don't open any files.
+
+1. List every skill you've called active. For each one, copy one full sentence word for word from the last section of its SKILL.md. If you can't, write "not loaded". Don't fill in a sentence from memory or a guess.
+2. List any skill that should be active but isn't.
+3. Read the system clock now, with a command if you can run one. Give the date, time and time zone, and say where they came from. If you can't read a clock, write "no clock" and don't estimate.
+```
+
+- **Quotes:** search for each one in that skill's `SKILL.md`. No match means treat the skill as not loaded. A match shows the assistant has the text, not that it follows it; `skill-stress-test` checks that.
+- **Time:** compare it with your own clock. Cloud chats often run on UTC, which is already tomorrow's date in a US evening, so tell the chat your time zone before it names files or writes logs.
+- If something is missing, attach or import it again and start a new chat.
+
 ## Check the skills
 
 Run the checker from the repo root before opening a pull request. It changes nothing.
