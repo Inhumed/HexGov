@@ -39,7 +39,7 @@ Apply these rules, plus `coding-principles`, to all Python code. Start new work 
 - 🛑 Ask before adding any other.
 
 ## 8. 🧪 Testing (pytest)
-- Every function has tests covering normal input, bad input and failure paths.
+- Every function has tests covering normal input, bad input and failure paths, each proven able to fail per `coding-principles`.
 - Fake data only, written to pytest's `tmp_path`. Mock every external system; never touch real systems or data.
 - One-off scripts need smoke tests; shared modules need full coverage.
 

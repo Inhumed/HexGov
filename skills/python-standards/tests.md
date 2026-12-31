@@ -34,3 +34,9 @@ Status: ⚠ Untested in a live chat. `template.py` passes ruff 0.17.7 and its 9 
 - Why: the skill let `main()` print, but the settings allowed that only in a file named `template.py`.
 - `main()` now uses `sys.stdout.write`, and the exception is gone.
 - ✅ Ruff 0.17.8 check and format pass on the template, also under another file name. All 9 pytest tests pass.
+
+## Proven tests (2026-12-31)
+- Rule 8 now asks for tests proven to fail, per `coding-principles`. The breaks tried on this skill's template are in `coding-principles/tests.md`.
+- `test_template.py` now checks leading zeros on an all-digit column, and reads the saved file back instead of only checking that it exists.
+- ✅ 9 pytest tests pass on Python 3.13, and ruff 0.17.7 check and format pass.
+- ⚠ Prompts above not re-run.

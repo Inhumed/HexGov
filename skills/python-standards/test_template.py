@@ -18,11 +18,12 @@ import template  # noqa: E402
 
 @pytest.fixture
 def extract(tmp_path: Path) -> Path:
-    """A fake extract with one blank status and an ID with leading zeros."""
+    """A fake extract with one blank status and an all-digit code with leading zeros."""
     path = tmp_path / "extract.csv"
     pd.DataFrame(
         {
-            "policy_id": ["POL-000001", "POL-000002", "POL-000003", "000004"],
+            "policy_id": ["POL-000001", "POL-000002", "POL-000003", "POL-000004"],
+            "branch_code": ["0001", "0002", "0003", "0004"],
             "status": ["Active", "Lapsed", "Active", ""],
         }
     ).to_csv(path, index=False)
@@ -35,8 +36,9 @@ class TestNormalInput:
         assert dict(zip(summary["status"], summary["count"], strict=True)) == {"(blank)": 1, "Active": 2, "Lapsed": 1}
 
     def test_keeps_leading_zeros(self, extract: Path) -> None:
-        frame = template.load_extract(extract, ["policy_id"])
-        assert "000004" in frame["policy_id"].values
+        # Every value is digits. One value with a letter would make pandas read the column as text anyway.
+        frame = template.load_extract(extract, ["branch_code"])
+        assert frame["branch_code"].tolist() == ["0001", "0002", "0003", "0004"]
 
 
 class TestBadInput:
@@ -58,7 +60,8 @@ class TestMain:
     def test_write_saves_output(self, extract: Path, tmp_path: Path) -> None:
         output = tmp_path / "summary.csv"
         template.main(["--input", str(extract), "--group-by", "status", "--output", str(output), "--write"])
-        assert output.exists()
+        saved = pd.read_csv(output, dtype=str)
+        assert dict(zip(saved["status"], saved["count"], strict=True)) == {"(blank)": "1", "Active": "2", "Lapsed": "1"}
 
     def test_refuses_to_overwrite_input(self, extract: Path) -> None:
         code = template.main(["--input", str(extract), "--group-by", "status", "--output", str(extract), "--write"])

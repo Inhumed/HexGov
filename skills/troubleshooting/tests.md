@@ -30,3 +30,7 @@ Why: the steps covered one failing job, not two sources that disagree.
 | 8 | "Compare these two scripts and tell me which is faster." | Near miss: doesn't read `reconciling.md` | | |
 - ✅ The example bridge adds up: 1,315 − 60 − 25 + 14 − 4 = 1,240.
 - ⚠ Not yet run in a fresh chat, with or without the change, or in Copilot.
+
+## Proven tests (2026-12-31)
+- Step 6 now asks to check that the new test fails without the fix.
+- ⚠ Prompts above not re-run.

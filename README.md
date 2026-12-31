@@ -42,7 +42,9 @@ Every skill folder also has a `tests.md`: the prompts that prove the skill works
 - `skills/decision-records/` — numbered records of non-obvious choices.
   - `SKILL.md` — when, where, naming and rules.
   - `template.md` — copy into a project's `docs/decisions/`.
-- `skills/coding-principles/SKILL.md` — language-neutral rules for readable code, reuse (rule of three) and failures that stay visible. Load with any coding skill.
+- `skills/coding-principles/` — language-neutral coding rules. Load with any coding skill.
+  - `SKILL.md` — readable code, reuse (rule of three), failures that stay visible, and tests proven by breaking the code on purpose.
+  - `proving-tests.md` — how to break code safely, read the result and report it.
 - `skills/powershell-standards/` — PowerShell 5.1 rules. Load whenever a task involves PowerShell.
   - `SKILL.md` — naming, layout, safety, 5.1 compatibility, Pester testing, comments, Git, self-check.
   - `template.ps1` / `template.Tests.ps1` — starting skeletons for a script and its Pester 5 tests.

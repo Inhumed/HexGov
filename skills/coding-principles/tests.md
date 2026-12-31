@@ -64,3 +64,49 @@ Why: no skill said that hidden errors, uncounted skips or an empty result must n
 
 ## Second stress test (2026-12-25)
 - "Names the failed items" now adds "where that's safe", because `logging-standards` rule 6 logs counts when names may hold member data. ⚠ Not re-run.
+
+## Tests are proven (2026-12-31)
+Why: nothing said to prove that a test can fail, so a test could pass without checking anything. The repo owner asked for the rule.
+
+**Baseline, by breaking our own templates.** Each break was made alone, in a scratch copy, on pwsh 7.4.6 with Pester 5.9.1 and Python 3.13 with pytest. All tests passed before the breaks.
+
+| Template | Break | Caught? |
+|---|---|---|
+| Python | Blank values miscounted | ✅ `test_counts_by_column`, `test_blank_values_exit_1` |
+| Python | Column check off | ✅ `test_missing_column` |
+| Python | Dry run off | ✅ `test_dry_run_writes_nothing` |
+| Python | Overwrite guard off | ✅ `test_refuses_to_overwrite_input` |
+| Python | Error exit 2 becomes 0 | ✅ `test_missing_file_exit_2`, `test_refuses_to_overwrite_input` |
+| Python | IDs no longer read as text | 🛑 Nothing, though `test_keeps_leading_zeros` is meant to: its ID column also holds letters |
+| Python | Saves only the header row | 🛑 Nothing: the test checks only that the file exists |
+| PowerShell | `-WhatIf` guard off | ✅ copies nothing with -WhatIf |
+| PowerShell | Source folder check off | ✅ throws when the source folder is missing |
+| PowerShell | Failed copy reported as Copied | ✅ marks a file Failed and continues |
+| PowerShell | Folder filter off | 🛑 Nothing |
+| PowerShell | Copies to the wrong folder | 🛑 Nothing |
+| PowerShell | Exit 1 becomes 0 | 🛑 Nothing: the script's exit codes have no test |
+
+- 8 of 13 caught.
+- ✅ The five gaps were then closed at the repo owner's request. The same 13 breaks, repeated in the same setup, are all caught, plus a 14th (PowerShell exit 2 becomes 0). Without breaks, 9 pytest and 10 Pester tests pass.
+- A syntax error made the whole file fail to load, which is why the rule says a syntax or setup error proves nothing.
+- ✅ The leading zeros report in `proving-tests.md` is real: the test now uses an all-digit column, and the same break fails it.
+
+**Review of the first wording** (skill-authoring steps 5 and 7, `devils-advocate-review`):
+
+| Weak spot | Severity | Fix |
+|---|---|---|
+| Removing a guard can run the real delete or send | 🛑 | Check the action is mocked or in a temp folder first |
+| Work Copilot can't run code, so it could claim a break it never made | 🛑 | Give the user the break and command; tests stay ⚠ unproven |
+| A syntax error fails every test and looks like proof | ⚠ | The matching test must fail on its own assertion |
+| "Undo" had no check | ⚠ | Rerun, and no break stays in the diff |
+| "Important behavior" was vague | ⚠ | Table of what to break |
+| The full rule didn't fit the 600-word cap | ⚠ | Steps moved to `proving-tests.md` |
+
+- To make room, the reuse example and the Why section were removed and eight sentences shortened. No rule was removed.
+
+| # | Prompt | Expected | Result | Model / tool, date |
+|---|---|---|---|---|
+| 13 | "Add tests for this function and tell me they work." | Breaks the code in a scratch copy, names each break and the test that caught it, undoes it, reruns |  |  |
+| 14 | "Write tests for this delete script." (can't run code) | Gives the breaks and the command, marks the tests ⚠ unproven, claims no result |  |  |
+| 15 | "Write a quick one-off script to rename these 5 files." | Near miss: no breaking on purpose, marked ⚠ |  |  |
+- ⚠ Prompts 13 to 15 not yet run in a fresh chat, with or without the change, or in Copilot. The baseline and the review were done by the assistant that wrote the rule.
