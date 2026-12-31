@@ -48,7 +48,7 @@ Apply these rules, plus `coding-principles`, to every PowerShell script, functio
 - Never wrap a generic collection such as `List[object]` in `@()`; use `.ToArray()` or `foreach`. `@()` stays right for command and pipeline results.
 
 ## 8. 🧪 Testing (Pester 5)
-- Every function has tests in `tests/`, covering normal input, bad input and failure paths.
+- Test every function in `tests/`: normal input, bad input, failures. Prove tests per `coding-principles`.
 - Mock every external system. Never touch real servers, shares or data. Use Pester's `TestDrive:` for any path.
 - Mocks can't see provider parameters such as `Get-ChildItem -File`; filter with `Where-Object` in code you plan to mock.
 - One-off scripts need smoke tests; reusable modules need full coverage.

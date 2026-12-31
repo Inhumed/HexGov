@@ -66,3 +66,9 @@ Why: rule 3 asked for `-WhatIf` everywhere, but the deployment wrapper previews 
 ## Wording fixes (2026-12-29)
 - Rule 3 now lists msiexec 1707 as a success, matching `logging-standards`. ✅ Prompt 6 passes with it.
 - ⚠ One run each with a fresh Claude Opus 5.6 agent. Not run in Copilot.
+
+## Proven tests (2026-12-31)
+- Rule 8 now asks for tests proven to fail, per `coding-principles`. The breaks tried on this skill's template are in `coding-principles/tests.md`.
+- `template.Tests.ps1` now also checks the copy destination, that subfolders are skipped, and exit codes 0, 1 and 2, by running the script in its own process with files in `$TestDrive`.
+- ✅ 10 Pester 5.9.1 tests pass on pwsh 7.4.6 (Linux). The linter flags only the `Should` lines, as expected. ⚠ Not run on Windows PowerShell 5.1.
+- ⚠ Prompts above not re-run.

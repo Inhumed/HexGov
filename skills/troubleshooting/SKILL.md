@@ -13,7 +13,7 @@ Find the cause before proposing a fix. A fix without a proven cause is a guess.
 3. **✂ Isolate it.** Narrow it down by halving: half the input, half the steps, or half the recent changes. With two or more plausible causes, run `competing-hypotheses`.
 4. **🔍 Confirm the cause.** Run a check that would fail if you were wrong. Until then the cause stays ⚠.
 5. **🔧 Fix one thing.** Make the smallest change that removes the cause. Never change several things at once.
-6. **🧪 Prove it.** Rerun the original case and the reproduction. Add a test that would have caught it, per the language skill.
+6. **🧪 Prove it.** Rerun the original case and the reproduction. Add a test that would have caught it, per the language skill, and check that it fails without the fix.
 7. **📝 Report.** Use the format below. Suggest a decision record when the fix changes a design, and `knowledge-articles` when others will hit the same problem.
 
 When two reports, exports or systems disagree, read `reconciling.md` and use its steps in place of 2 and 3.
