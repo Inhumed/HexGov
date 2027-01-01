@@ -122,6 +122,8 @@ Describe 'Test-Skill.ps1 exit codes' {
     }
 
     It 'exits 2 when it cannot run' {
+        # Windows PowerShell 5.1 treats redirected error text from a program as an error, and 'Stop' would end the test.
+        $ErrorActionPreference = 'Continue'
         & $hostPath -NoProfile -File $scriptPath -Path $TestDrive 2>&1 | Out-Null
         $LASTEXITCODE | Should -Be 2
     }

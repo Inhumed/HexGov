@@ -1,0 +1,45 @@
+# Save as .github/workflows/tests.yml
+# Runs the linter and the Pester tests in tests/ on Windows PowerShell 5.1.
+# Expects PSScriptAnalyzerSettings.psd1 from powershell-standards in the repo root.
+name: Tests
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  powershell:
+    name: Windows PowerShell 5.1
+    # Drafts are skipped to save the free allowance.
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Lint
+        shell: powershell
+        # Test files are left out: the 5.1 profile knows only Pester 3.4, so it flags every Pester 5 command.
+        run: |
+          $findings = Get-ChildItem -Path . -Filter *.ps1 -Recurse |
+            Where-Object { $_.Name -notlike '*.Tests.ps1' } |
+            ForEach-Object { Invoke-ScriptAnalyzer -Path $_.FullName -Settings .\PSScriptAnalyzerSettings.psd1 }
+          $findings | Format-List -Property Severity, ScriptName, Line, RuleName, Message
+          # Warnings are listed, and explained in the pull request. Errors stop the run.
+          $lintErrors = @($findings | Where-Object { $_.Severity -in 'Error', 'ParseError' })
+          if ($lintErrors.Count -gt 0) { exit 1 }
+      - name: Run Pester
+        shell: powershell
+        run: |
+          "PowerShell $($PSVersionTable.PSVersion)"
+          Import-Module -Name Pester -MinimumVersion 5.0.0 -MaximumVersion 5.99.99
+          Invoke-Pester -Path .\tests -CI

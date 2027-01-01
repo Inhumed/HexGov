@@ -1,0 +1,48 @@
+name: Tests
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+  workflow_dispatch:
+
+# Read-only: the tests never need to change the repo.
+permissions:
+  contents: read
+
+# A new push to the same pull request stops the older run, which saves minutes.
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  powershell:
+    name: Windows PowerShell 5.1
+    # Drafts are skipped to save the free allowance.
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run Pester and the linter
+        shell: powershell
+        run: .\tests\Invoke-RepoTest.ps1
+
+  python:
+    name: Python 3.12
+    # Drafts are skipped to save the free allowance.
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Check every skill
+        run: python skills/skill-authoring/scripts/check_skill.py
+      - name: Run the skill checker tests
+        run: python -m unittest discover -s skills/skill-authoring/scripts/tests

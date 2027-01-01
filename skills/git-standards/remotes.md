@@ -8,7 +8,7 @@ Read when setting up a remote or merging to `main`. Same workflow either way: br
 ## 🐙 GitHub practices
 - All changes go through pull requests, never straight to `main`.
 - Keep pull requests small and fill in the template: what changed, why, how it was tested.
-- Recommend branch protection on `main` and secret scanning with push protection.
+- Protecting `main`, secret scanning and other repo settings: see `github-standards`.
 
 ## 📁 Local or network share practices
 - Same branch rules. Before merging to `main`, run the checklist in `pull_request_template.md` yourself in place of a review.

@@ -59,6 +59,8 @@ Describe 'Measure-TextFile' {
 
         It 'exits 2 when it cannot run' {
             $missingPath = Join-Path -Path $TestDrive -ChildPath 'missing'
+            # Windows PowerShell 5.1 treats redirected error text from a program as an error, and 'Stop' would end the test.
+            $ErrorActionPreference = 'Continue'
             & $hostPath -NoProfile -File $scriptPath -Path $missingPath 2>&1 | Out-Null
             $LASTEXITCODE | Should -Be 2
         }

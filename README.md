@@ -78,6 +78,14 @@ Every skill folder also has a `tests.md`: the prompts that prove the skill works
   - `publish-check.md` / `search-patterns.txt` — searches for secrets and private names before anything is shared more widely.
   - `gitignore.template` / `gitattributes.template` — copy into a repo as `.gitignore` / `.gitattributes`.
   - `pull_request_template.md` — GitHub PR template, doubles as the merge checklist for share repos.
+- `skills/github-standards/` — one standard way to set up and check GitHub repos. Load when creating, tidying or reviewing a repo, or asking how best to use GitHub.
+  - `SKILL.md` — set up and check modes, small and full repo sizes, 8 rules.
+  - `settings.md` — the settings to click, for public and private repos.
+  - `feature-guide.md` — what each GitHub feature is for, and when to skip it.
+  - `testing.md` — what GitHub's machines can and can't prove, and what they cost.
+  - `local-testing.md` — own VirtualBox VMs and Windows Sandbox first, then only free GitHub minutes.
+  - `images.md` — the banner, icon and link preview kit.
+  - `template-powershell-tests.yml` / `template-python-tests.yml` / `template-issue.md` — copy into a repo's `.github/`.
 - `skills/run-markers/SKILL.md` — a colored label above every code window: normal, elevated or SYSTEM window, paste in an app, save as a file, or don't run. Load when a reply shows code to run, paste or save.
 - `skills/deliver-code/` — hand back a code change as a hash-checked patch, whole file or apply script, only where the assistant can't write files or run Git (work Copilot).
   - `SKILL.md` — 8 rules, method table, hand-over order.
@@ -98,6 +106,7 @@ Every skill folder also has a `tests.md`: the prompts that prove the skill works
   - `core-messages.md` — 8 fixed messages with the expected behavior, so rounds can be compared.
   - `agent-prompts.md` — folder setup and the prompts for testers, grader and chat checker.
   - `manual-run.md` — running it by hand where agents aren't available, such as Copilot Chat.
+- `tests/Invoke-RepoTest.ps1` — runs every Pester test and the linter on Windows PowerShell 5.1. GitHub runs it on each pull request (`.github/workflows/tests.yml`).
 - `assets/` — HexGov artwork: the README and social preview banner, the icon (PNG and SVG), a simplified icon for small sizes, and a favicon.
 - `docs/briefs/` — files to give an assistant so it can build something with you.
   - `bmc-packaging-builder.md` — interviews you, studies copies of BMC operational rules and drafts the `bmc-packaging` skill.

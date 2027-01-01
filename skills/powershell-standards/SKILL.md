@@ -52,7 +52,7 @@ Apply these rules, plus `coding-principles`, to every PowerShell script, functio
 - Mock every external system. Never touch real servers, shares or data. Use Pester's `TestDrive:` for any path.
 - Mocks can't see provider parameters such as `Get-ChildItem -File`; filter with `Where-Object` in code you plan to mock.
 - One-off scripts need smoke tests; reusable modules need full coverage.
-- Windows ships Pester 3.4, which can't run Pester 5 files. Install 5 first (`-SkipPublisherCheck`).
+- Windows ships Pester 3.4. Install 5 first (`-SkipPublisherCheck`). Where to run tests: `github-standards`.
 
 ## 💬 Comments
 - Help block (`.SYNOPSIS`, `.PARAMETER`, `.EXAMPLE`) on every script and function.

@@ -6,6 +6,7 @@ Read when adding, closing or reviewing an entry in a project's `docs/open-items.
 - A question nobody could answer during the task, or a problem you found but weren't asked to fix.
 - Not: anything settled during the task, a question the user is answering right now, style preferences, or guesses with no evidence.
 - One log per project. If the team tracks work in tickets, the ticket is the source: log only its key and one line.
+- A repo on GitHub uses its Issues as the log, with no `docs/open-items.md`. Rules 1 to 7 still apply. Anyone can read a public repo's Issues, so show the user the text before posting one.
 
 ## Rules
 1. **Look first.** If the item is already there, add to it instead of making a second one.
