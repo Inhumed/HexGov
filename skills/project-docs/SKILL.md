@@ -16,7 +16,7 @@ Write for a support tech who has never seen the project and must run or fix it i
 6. **🔄 Docs change with the code.** A change to parameters, paths, outputs or exit codes updates the README in the same commit. Found them out of step: fix the docs, and remind the user that both belong in one commit.
 7. **🧾 Change notes for versions.** Versioned BMC packages and shared modules keep `CHANGELOG.md`: newest first, version and date, one line per change a user would notice. Plain scripts don't; Git keeps their history.
 8. **✂ Short and plain.** A script README fits on one page. Move longer material to `docs/` (for example `docs/runbook.md`) word for word, without rewording, and leave a one-line pointer where it was. Examples use fake data (`phi-safety`), and secrets appear only as placeholders such as `<ServerName>`.
-9. **❓ Open items in one log.** Unanswered questions and known problems go in `docs/open-items.md`. Read `open-items.md` in this folder before adding, closing or reviewing one.
+9. **❓ Open items in one log.** Unanswered questions and known problems go in `docs/open-items.md`, or in Issues for a repo on GitHub. Read `open-items.md` in this folder before adding, closing or reviewing one.
 
 ## Example
 🛑 `To install, run the script. If it fails, check the logs.`

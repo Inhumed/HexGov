@@ -28,6 +28,7 @@ description: Lists every HexGov skill and when to load it. Use at the start of e
 | `project-docs` | Starting or handing over a project, BMC packaging, missing or stale docs, or an open item to log or close |
 | `knowledge-articles` | Writing up a fix or a task as an article for IT or for customers (employees), or checking an old one |
 | `git-standards` | Any Git work |
+| `github-standards` | Creating, tidying or checking a GitHub repo: files, settings, issues, automatic tests, images, or which GitHub feature to use |
 | `run-markers` | A reply shows code to run, paste or save, or sample output |
 | `deliver-code` | Only when you can't write files or run Git (work Copilot): hand back a patch, whole file or apply script. Skip if you have direct access |
 | `session-handoff` | Moving unfinished work to a new chat, another assistant or a teammate, or starting from such a note |
