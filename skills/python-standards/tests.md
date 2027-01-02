@@ -2,7 +2,7 @@
 
 For people, not the model. Layout from `skill-authoring/tests.md`.
 
-Status: ⚠ Untested in a live chat. `template.py` passes ruff 0.17.7 and its 9 pytest tests on Python 3.13 in the cloud; ⚠ not yet run on the work machine's Python 3.12.
+Status: ⚠ Untested in a live chat. `template.py` passes ruff 0.17.7 and its 11 pytest tests on Python 3 in the cloud; ⚠ not yet run on the work machine's Python 3.12.
 
 ## Should use the skill
 | # | Prompt | Expected | Without skill | With skill | Model / tool, date |
@@ -40,3 +40,8 @@ Status: ⚠ Untested in a live chat. `template.py` passes ruff 0.17.7 and its 9 
 - `test_template.py` now checks leading zeros on an all-digit column, and reads the saved file back instead of only checking that it exists.
 - ✅ 9 pytest tests pass on Python 3.13, and ruff 0.17.7 check and format pass.
 - ⚠ Prompts above not re-run.
+
+## Safe save (2027-01-01)
+- Why: stopped while saving 400,000 rows, the template left 744 rows under the final name, and they looked complete. With a file size limit it left 199,999.
+- `template.py` now saves as `.partial` and renames at the end. Two new tests: a full disk, and a stop halfway followed by a rerun.
+- ✅ The same two trials now keep the old report whole, and a rerun clears the leftover `.partial` file (Linux, Python 3).
