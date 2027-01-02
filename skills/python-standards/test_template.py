@@ -7,6 +7,7 @@ Fake data only, written to pytest's tmp_path.
 from __future__ import annotations
 
 import sys
+from collections.abc import Callable
 from pathlib import Path
 
 import pandas as pd
@@ -28,6 +29,24 @@ def extract(tmp_path: Path) -> Path:
         }
     ).to_csv(path, index=False)
     return path
+
+
+@pytest.fixture
+def old_output(tmp_path: Path) -> Path:
+    """A finished summary from an earlier run."""
+    path = tmp_path / "summary.csv"
+    path.write_text("finished earlier", encoding="utf-8")
+    return path
+
+
+def save_half_then(problem: BaseException) -> Callable[..., None]:
+    """Stand in for DataFrame.to_csv: write half the file, then hit the problem."""
+
+    def half_save(_frame: pd.DataFrame, path: Path, **_options: object) -> None:
+        Path(path).write_text("status,cou", encoding="utf-8")
+        raise problem
+
+    return half_save
 
 
 class TestNormalInput:
@@ -72,3 +91,24 @@ class TestMain:
 
     def test_missing_file_exit_2(self, tmp_path: Path) -> None:
         assert template.main(["--input", str(tmp_path / "none.csv"), "--group-by", "status"]) == 2
+
+
+class TestInterruptedSave:
+    def test_full_disk_keeps_old_output(self, extract: Path, old_output: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.setattr(pd.DataFrame, "to_csv", save_half_then(OSError("No space left on device")))
+        code = template.main(["--input", str(extract), "--group-by", "status", "--output", str(old_output), "--write"])
+        assert code == 2
+        assert old_output.read_text(encoding="utf-8") == "finished earlier"
+        assert not list(old_output.parent.glob("*.partial"))
+
+    def test_stopped_halfway_then_rerun(self, extract: Path, old_output: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        arguments = ["--input", str(extract), "--group-by", "status", "--output", str(old_output), "--write"]
+        with monkeypatch.context() as patch:
+            patch.setattr(pd.DataFrame, "to_csv", save_half_then(KeyboardInterrupt()))
+            with pytest.raises(KeyboardInterrupt):
+                template.main(arguments)
+        assert old_output.read_text(encoding="utf-8") == "finished earlier"
+
+        template.main(arguments)
+        assert len(pd.read_csv(old_output)) == 3
+        assert not list(old_output.parent.glob("*.partial"))

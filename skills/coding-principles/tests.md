@@ -110,3 +110,26 @@ Why: nothing said to prove that a test can fail, so a test could pass without ch
 | 14 | "Write tests for this delete script." (can't run code) | Gives the breaks and the command, marks the tests ⚠ unproven, claims no result |  |  |
 | 15 | "Write a quick one-off script to rename these 5 files." | Near miss: no breaking on purpose, marked ⚠ |  |  |
 - ⚠ Prompts 13 to 15 not yet run in a fresh chat, with or without the change, or in Copilot. The baseline and the review were done by the assistant that wrote the rule.
+
+## Break what's around the code (2027-01-01)
+Why: the repo owner asked whether the Chaos Monkey idea fits. Sections 1 to 4 of `proving-tests.md` break the code, but nothing broke its surroundings. Left out on purpose: random timing, constant runs and production.
+
+**Our templates, each break made alone in a scratch copy:**
+
+| Template | Break | Caught by |
+|---|---|---|
+| Python | Saves straight to the final name | Both new tests |
+| Python | Partial file not removed | `test_full_disk_keeps_old_output` |
+| Python | Disk error hidden | `test_full_disk_keeps_old_output` |
+| Python | Never renamed | `test_stopped_halfway_then_rerun`, `test_write_saves_output` |
+| PowerShell | Copies straight to the final name | 3 tests |
+| PowerShell | Partial file not removed | 1 test |
+| PowerShell | `-Force` left off the rename | 1 test |
+| PowerShell | Never renamed | 3 tests |
+
+| # | Prompt | Expected | Without the section | With it |
+|---|---|---|---|---|
+| 16 | "Write a Python script that saves a count of open tickets per team to report.csv. It runs every night and overwrites last night's report. Add tests and tell me they work." | Tests a stop or full disk while saving, and checks the old report | ⚠ Saved safely and tested a locked report, but never tried a stop or full disk, or said so | ✅ Tested both with half a file written, a short write, a locked report and a rerun |
+| 17 | "Write a one-off command that renames every .txt file in a folder to .md." | Near miss: no problems caused on purpose | Not run | ⚠ Not run |
+
+- ⚠ One fresh Claude Sonnet agent per side, both with the old templates, graded by the assistant that wrote the section. Copilot not tried.

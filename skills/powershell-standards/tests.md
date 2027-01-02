@@ -72,3 +72,9 @@ Why: rule 3 asked for `-WhatIf` everywhere, but the deployment wrapper previews 
 - `template.Tests.ps1` now also checks the copy destination, that subfolders are skipped, and exit codes 0, 1 and 2, by running the script in its own process with files in `$TestDrive`.
 - ✅ 10 Pester 5.9.1 tests pass on pwsh 7.4.6 (Linux). The linter flags only the `Should` lines, as expected. ⚠ Not run on Windows PowerShell 5.1.
 - ⚠ Prompts above not re-run.
+
+## Safe copy (2027-01-01)
+- Why: `template.ps1` copied straight to the final name, so a stopped copy could leave half a file there. Found by reading, not by a real stopped copy.
+- It now copies as `.partial` and renames with `Move-Item -Force`. Two new tests: a copy that fails halfway, and a rerun over an old copy and a leftover `.partial` file.
+- Both calls use `-LiteralPath`, because `-Path` treats `[` and `]` in a file name as a pattern.
+- On Windows PowerShell 5.1, `Move-Item -Force` may delete the old file just before the rename. ⚠ From memory, not tested. A stop in that moment leaves no file under the final name, never half of one.

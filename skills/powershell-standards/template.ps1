@@ -64,15 +64,20 @@ function Copy-ReportFile {
 
     foreach ($file in $files) {
         $target = Join-Path -Path $DestinationPath -ChildPath $file.Name
+        # Copy under a temporary name first, so the final name never holds half a file.
+        $partialTarget = "$target.partial"
         $status = 'Skipped'
 
         if ($PSCmdlet.ShouldProcess($target, 'Copy file')) {
             try {
-                Copy-Item -Path $file.FullName -Destination $target
+                Copy-Item -LiteralPath $file.FullName -Destination $partialTarget
+                Move-Item -LiteralPath $partialTarget -Destination $target -Force
                 $status = 'Copied'
             } catch {
                 # Keep going so one locked file doesn't stop the whole batch.
                 Write-Warning "Could not copy $($file.Name): $($_.Exception.Message)"
+                # There may be no partial file, for example when the source was locked.
+                Remove-Item -LiteralPath $partialTarget -Force -ErrorAction SilentlyContinue
                 $status = 'Failed'
             }
         }

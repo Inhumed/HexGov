@@ -20,6 +20,8 @@ Describe 'Copy-ReportFile' {
             [PSCustomObject]@{ Name = 'Archive'; PSIsContainer = $true; FullName = 'TestDrive:\In\Archive' }
         }
         Mock Copy-Item { }
+        Mock Move-Item { }
+        Mock Remove-Item { }
     }
 
     Context 'Normal input' {
@@ -31,13 +33,16 @@ Describe 'Copy-ReportFile' {
             Should -Invoke Copy-Item -Times 2 -Exactly
         }
 
-        It 'copies each file to the destination folder' {
+        It 'copies under a temporary name, then gives the file its final name' {
             $expectedTarget = Join-Path -Path 'TestDrive:\Out' -ChildPath 'a.csv'
 
             Copy-ReportFile -SourcePath 'TestDrive:\In' -DestinationPath 'TestDrive:\Out'
 
             Should -Invoke Copy-Item -Times 1 -Exactly -ParameterFilter {
-                $Path -eq 'TestDrive:\In\a.csv' -and $Destination -eq $expectedTarget
+                $LiteralPath -eq 'TestDrive:\In\a.csv' -and $Destination -eq "$expectedTarget.partial"
+            }
+            Should -Invoke Move-Item -Times 1 -Exactly -ParameterFilter {
+                $LiteralPath -eq "$expectedTarget.partial" -and $Destination -eq $expectedTarget
             }
         }
 
@@ -52,6 +57,7 @@ Describe 'Copy-ReportFile' {
 
             $result.Status | Should -Not -Contain 'Copied'
             Should -Invoke Copy-Item -Times 0 -Exactly
+            Should -Invoke Move-Item -Times 0 -Exactly
         }
     }
 
@@ -70,7 +76,7 @@ Describe 'Copy-ReportFile' {
 
     Context 'Failure path' {
         It 'marks a file Failed and continues when a copy fails' {
-            Mock Copy-Item { throw 'File is locked' } -ParameterFilter { $Path -eq 'TestDrive:\In\a.csv' }
+            Mock Copy-Item { throw 'File is locked' } -ParameterFilter { $LiteralPath -eq 'TestDrive:\In\a.csv' }
             Mock Write-Warning { }
 
             $result = Copy-ReportFile -SourcePath 'TestDrive:\In' -DestinationPath 'TestDrive:\Out'
@@ -79,6 +85,31 @@ Describe 'Copy-ReportFile' {
             ($result | Where-Object Name -eq 'b.csv').Status | Should -Be 'Copied'
             Should -Invoke Write-Warning -Times 1 -Exactly
         }
+    }
+}
+
+Describe 'Copy-ReportFile when a copy stops halfway' {
+    BeforeEach {
+        # Real files in Pester's sandbox. Only the copy is mocked: it writes half a file, then fails.
+        $sourcePath = Join-Path -Path $TestDrive -ChildPath 'HalfIn'
+        $destinationPath = Join-Path -Path $TestDrive -ChildPath 'HalfOut'
+        $target = Join-Path -Path $destinationPath -ChildPath 'a.csv'
+        New-Item -Path $sourcePath, $destinationPath -ItemType Directory -Force | Out-Null
+        Set-Content -Path (Join-Path -Path $sourcePath -ChildPath 'a.csv') -Value 'new and complete'
+        Set-Content -Path $target -Value 'finished earlier'
+        Mock Write-Warning { }
+        Mock Copy-Item {
+            Set-Content -LiteralPath $Destination -Value 'half'
+            throw 'There is not enough space on the disk.'
+        }
+    }
+
+    It 'keeps the old file, removes the half file and reports Failed' {
+        $result = Copy-ReportFile -SourcePath $sourcePath -DestinationPath $destinationPath
+
+        $result.Status | Should -Be 'Failed'
+        Get-Content -Path $target | Should -Be 'finished earlier'
+        "$target.partial" | Should -Not -Exist
     }
 }
 
@@ -106,6 +137,16 @@ Describe 'Copy-ReportFile.ps1 exit codes' {
     It 'ends with 0 when every file is copied' {
         Get-ScriptExitCode -SourcePath $sourcePath -DestinationPath $destinationPath | Should -Be 0
         Join-Path -Path $destinationPath -ChildPath 'a.csv' | Should -Exist
+    }
+
+    It 'replaces an old copy and a half file left by a stopped run' {
+        $target = Join-Path -Path $destinationPath -ChildPath 'a.csv'
+        Set-Content -Path $target -Value 'old'
+        Set-Content -Path "$target.partial" -Value 'ha'
+
+        Get-ScriptExitCode -SourcePath $sourcePath -DestinationPath $destinationPath | Should -Be 0
+        Get-Content -Path $target | Should -Be 'fake'
+        "$target.partial" | Should -Not -Exist
     }
 
     It 'ends with 1 when a copy fails' {

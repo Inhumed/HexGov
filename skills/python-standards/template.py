@@ -47,6 +47,17 @@ def summarize(frame: pd.DataFrame, group_by: str) -> pd.DataFrame:
     return counts.sort_values([group_by]).reset_index(drop=True)
 
 
+def save_summary(summary: pd.DataFrame, output: Path) -> None:
+    """Save as .csv under a temporary name first, so the final name never holds half a file."""
+    partial = output.with_name(f"{output.name}.partial")
+    try:
+        summary.to_csv(partial, index=False)
+        partial.replace(output)
+    except OSError:
+        partial.unlink(missing_ok=True)
+        raise
+
+
 def main(argv: list[str] | None = None) -> int:
     """Parse arguments, run the job and return the exit code."""
     parser = argparse.ArgumentParser(description="Count rows in an extract by one column.")
@@ -68,7 +79,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.output and args.output.resolve() == args.input.resolve():
             raise ValueError("Output would overwrite the input. Choose another --output.")
         if args.output and args.write:
-            summary.to_csv(args.output, index=False)
+            save_summary(summary, args.output)
             log.info("Saved %s", args.output)
         elif args.output:
             log.warning("Dry run: would save %d rows to %s. Add --write to save.", len(summary), args.output)
