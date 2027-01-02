@@ -31,7 +31,24 @@ Fix the test, not the break, then break the code again.
 ## 4. 🐞 Bug fixes
 The bug is the break. Run the new test on the code without the fix: it must fail. Then run it with the fix.
 
-## 5. 📝 Report it
+## 5. 🌩 Break what's around the code
+Do this when a script saves, sends or changes something and will run more than once. Its surroundings fail too, not only its code.
+
+1. **Say what must stay true**, such as "the old report stays whole until the new one is complete".
+2. **Cause one problem at a time**, in a test or on a safe copy or test PC. 🛑 Never in production, on a shared folder or on a PC someone uses.
+3. **Check what was left behind**, not only the error. Then run it again normally: it must finish the job without repeating what was done.
+
+| Problem | How to cause it in a test |
+|---|---|
+| Stopped halfway | Write half the output, then raise an error the script doesn't catch |
+| Full disk | Write half the output, then raise a disk error |
+| Locked file | Hold the file open, or make the copy throw |
+| Half a source file | Cut the fake input off mid-row |
+| Run twice | Run it again on the same input |
+
+Real example: the Python template in `python-standards` was stopped while saving 400,000 rows. 🛑 744 rows sat under the final name and looked complete. ✅ It now saves as `.partial` and renames at the end, so the old report survives.
+
+## 6. 📝 Report it
 | Broke | Caught by | After undo |
 |---|---|---|
 | Column check always passes | `test_missing_column` | 9 of 9 pass |
